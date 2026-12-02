@@ -156,3 +156,23 @@ Route::middleware('auth')->group(function () {
 ```
 
 Dengan demikian, `@auth` digunakan untuk mengatur tampilan tombol, sedangkan middleware `auth` digunakan untuk melindungi route dari akses yang tidak diizinkan.
+
+## Jawaban Latihan Debugging
+
+### Debugging 1: Kotak pencarian tidak bisa diketik
+
+**Kesalahan:** Input memiliki atribut `value={kataKunci}`, tetapi tidak memiliki `onChange`.
+
+**Penyebab:** React menganggap input tersebut sebagai *controlled input*. Nilainya dikendalikan oleh state `kataKunci`, sehingga pengguna tidak bisa mengubah isinya jika tidak ada fungsi `onChange` untuk memperbarui state.
+
+**Perbaikan:** Tambahkan `onChange` agar state diperbarui setiap kali pengguna mengetik.
+
+```jsx
+<input
+  type="search"
+  className="cari"
+  placeholder="Cari nama konser"
+  value={kataKunci}
+  onChange={(e) => setKataKunci(e.target.value)}
+/>
+```
