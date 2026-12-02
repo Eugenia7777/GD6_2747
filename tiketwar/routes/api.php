@@ -1,11 +1,10 @@
-
 <?php
 
 use App\Http\Controllers\Api\KonserController;
 use App\Http\Controllers\Api\PesananController;
+use App\Http\Controllers\Api\TokenController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\TokenController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -24,6 +23,13 @@ Route::post('/konser/{konser}/pesanan', [PesananController::class, 'store'])
 // Token admin (Tugas Rumah: Sanctum dan Audit Keamanan)
 Route::post('/login', [TokenController::class, 'store'])
     ->middleware('throttle:login')->name('api.login');
+
+// Route ping publik untuk persiapan Postman
+Route::get('/ping', function () {
+    return response()->json([
+        'pesan' => 'API TiketWar aktif'
+    ]);
+});
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [TokenController::class, 'destroy'])
