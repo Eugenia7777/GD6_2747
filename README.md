@@ -198,3 +198,8 @@ Penyebab: Nama parameter pada route di `App.jsx` tidak sama dengan nama paramete
 Perbaikan: Samakan nama parameter pada route dengan yang dibaca oleh `useParams()`. Ubah route menjadi `<Route path="/konser/:id" element={<DetailKonser />} />` agar sesuai dengan `const { id } = useParams()` di `DetailKonser.jsx`.
 
 
+### Debugging 5: Semua isian dianggap kosong
+Penyebabnya: Baris Content-Type: 'application/json' terhapus dari fungsi request di src/services/api.js.
+Walaupun data di tab Payload sudah benar, Laravel tidak mengenalinya sebagai JSON karena header Content-Type tidak dikirim. Akibatnya, Laravel menganggap semua isian kosong dan mengembalikan status 422.
+
+Perbaikan: menambahkan kembali Content-Type: application/json pada bagian headers di fungsi request. Dengan begitu, Laravel dapat mengenali dan membaca data JSON yang dikirim dari form.
