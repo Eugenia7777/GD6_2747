@@ -21,3 +21,4 @@ class KonserController extends Controller
         return new KonserResource($konser->load('promotor'));
     }
 }
+
