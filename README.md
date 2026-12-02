@@ -182,7 +182,7 @@ Kesalahan: Nama variabel tidak menggunakan awalan VITE_.
 Penyebab: Vite hanya membaca variabel lingkungan yang diawali VITE_ untuk digunakan di kode React.
 Perbaikan: Ubah menjadi VITE_API_URL=http://127.0.0.1:8000/api, lalu mulai ulang server Vite.
 
-### Debugging 2: Permintaan tanpa henti
+### Debugging 3: Permintaan tanpa henti
 Kesalahan: Tidak ada argumen kedua berupa array dependensi pada useEffect.
 Penyebab: Tanpa array dependensi, useEffect dijalankan setiap kali komponen dirender. Ketika setDaftar mengubah state, komponen dirender ulang dan efek dijalankan lagi sehingga permintaan API terus berulang.
 Perbaikan: Tambahkan array kosong [] agar efek hanya dijalankan sekali setelah komponen pertama kali ditampilkan.
@@ -190,4 +190,11 @@ Perbaikan: Tambahkan array kosong [] agar efek hanya dijalankan sekali setelah k
 useEffect(() => {
   getDaftarKonser().then((data) => setDaftar(data));
 }, []);
+
+
+### Debugging 4: Detail selalu "tidak ditemukan"
+Penyebab: Nama parameter pada route di `App.jsx` tidak sama dengan nama parameter yang dibaca menggunakan `useParams()` di `DetailKonser.jsx`. Route menggunakan `:konserId`, sedangkan komponen membaca `id`, sehingga nilai `id` menjadi `undefined` dan permintaan API tidak menggunakan ID konser yang benar.
+
+Perbaikan: Samakan nama parameter pada route dengan yang dibaca oleh `useParams()`. Ubah route menjadi `<Route path="/konser/:id" element={<DetailKonser />} />` agar sesuai dengan `const { id } = useParams()` di `DetailKonser.jsx`.
+
 
