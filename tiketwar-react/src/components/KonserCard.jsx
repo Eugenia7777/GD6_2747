@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { formatRupiah, formatTanggal } from '../utils/format';
 
 export default function KonserCard({ konser }) {
@@ -5,6 +6,7 @@ export default function KonserCard({ konser }) {
 
   return (
     <article className="kartu">
+      <p>ID: {konser.id}</p>
       <h3>{konser.nama}</h3>
       <p className="meta">
         {konser.kota} &middot; {formatTanggal(konser.tanggal)}
@@ -17,6 +19,9 @@ export default function KonserCard({ konser }) {
           <span className="lencana">Sisa {konser.sisa}</span>
         )}
       </p>
+      <Link to={`/konser/${konser.id}`} className="tombol">
+        Lihat detail
+      </Link>
     </article>
   );
 }

@@ -176,3 +176,18 @@ Dengan demikian, `@auth` digunakan untuk mengatur tampilan tombol, sedangkan mid
   onChange={(e) => setKataKunci(e.target.value)}
 />
 ```
+
+### Debugging 2: Alamat API tidak terbaca
+Kesalahan: Nama variabel tidak menggunakan awalan VITE_.
+Penyebab: Vite hanya membaca variabel lingkungan yang diawali VITE_ untuk digunakan di kode React.
+Perbaikan: Ubah menjadi VITE_API_URL=http://127.0.0.1:8000/api, lalu mulai ulang server Vite.
+
+### Debugging 2: Permintaan tanpa henti
+Kesalahan: Tidak ada argumen kedua berupa array dependensi pada useEffect.
+Penyebab: Tanpa array dependensi, useEffect dijalankan setiap kali komponen dirender. Ketika setDaftar mengubah state, komponen dirender ulang dan efek dijalankan lagi sehingga permintaan API terus berulang.
+Perbaikan: Tambahkan array kosong [] agar efek hanya dijalankan sekali setelah komponen pertama kali ditampilkan.
+
+useEffect(() => {
+  getDaftarKonser().then((data) => setDaftar(data));
+}, []);
+
