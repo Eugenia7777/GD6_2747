@@ -169,3 +169,7 @@ Status 401 Unauthorized menunjukkan bahwa permintaan tidak memiliki autentikasi 
 ![Hasil pengujian token konser:baca](Screenshot/unguided-modul8_soal2-403.png)
 
 ![Token pesanan:baca berhasil](Screenshot/unguided-modul8_soal2-200.png)
+
+**Soal 3:**
+Token yang tidak pernah kedaluwarsa berbahaya jika bocor karena pihak lain dapat terus menggunakannya untuk mengakses API selama token belum dicabut. Hal ini meningkatkan risiko penyalahgunaan dan akses tanpa izin. Dengan masa berlaku terbatas, risiko tersebut dapat dikurangi karena token otomatis tidak berlaku setelah waktu yang ditentukan.
+![Hasil postman uji token 20 detik, token kadaluwarsa ditolak](Screenshot/unguided-modul8_soal3-401.png)
