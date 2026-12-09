@@ -156,3 +156,16 @@ Route::middleware('auth')->group(function () {
 ```
 
 Dengan demikian, `@auth` digunakan untuk mengatur tampilan tombol, sedangkan middleware `auth` digunakan untuk melindungi route dari akses yang tidak diizinkan.
+
+
+
+
+### UNGUIDED MODUL 8 ###
+**Soal 1:**
+![Hasil postman filter kota](Screenshot/unguided-modul8_soal1.png)
+
+**Soal 2:** 
+Status 401 Unauthorized menunjukkan bahwa permintaan tidak memiliki autentikasi yang valid, misalnya ketika pengguna tidak menyertakan token atau menggunakan token yang tidak valid. Sementara itu, status 403 Forbidden menunjukkan bahwa pengguna sudah terautentikasi, tetapi token yang digunakan tidak memiliki hak akses (ability) yang dibutuhkan. Pada pengujian ini, token dengan ability konser:baca menghasilkan 403 karena tidak memiliki ability pesanan:baca.
+![Hasil pengujian token konser:baca](Screenshot/unguided-modul8_soal2-403.png)
+
+![Token pesanan:baca berhasil](Screenshot/unguided-modul8_soal2-200.png)
