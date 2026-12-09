@@ -173,3 +173,7 @@ Status 401 Unauthorized menunjukkan bahwa permintaan tidak memiliki autentikasi 
 **Soal 3:**
 Token yang tidak pernah kedaluwarsa berbahaya jika bocor karena pihak lain dapat terus menggunakannya untuk mengakses API selama token belum dicabut. Hal ini meningkatkan risiko penyalahgunaan dan akses tanpa izin. Dengan masa berlaku terbatas, risiko tersebut dapat dikurangi karena token otomatis tidak berlaku setelah waktu yang ditentukan.
 ![Hasil postman uji token 20 detik, token kadaluwarsa ditolak](Screenshot/unguided-modul8_soal3-401.png)
+
+**Soal 4:**
+Apabila `php artisan migrate:fresh --seed` dijalankan kembali, database akan dibuat ulang dan data admin akan diisi kembali menggunakan password yang tersimpan pada `.env`. Dengan demikian, password admin yang sebelumnya diubah melalui aplikasi akan kembali ke password dari `.env`.
+![Hasil pengujian ganti kata sandi](Screenshot/unguided-modul8_soal4.png)

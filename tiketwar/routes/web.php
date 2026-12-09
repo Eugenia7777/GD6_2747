@@ -64,6 +64,13 @@ Route::post('/logout', [AuthController::class, 'logout'])
 // Semua route di dalam group ini wajib login
 
 Route::middleware('auth')->group(function () {
+    // -------- Ganti kata sandi --------
+
+    Route::get('/akun/password', [AuthController::class, 'showPasswordForm'])
+        ->name('akun.password');
+
+    Route::put('/akun/password', [AuthController::class, 'updatePassword'])
+        ->name('akun.password.update');
 
     // -------- Kelola konser --------
 
