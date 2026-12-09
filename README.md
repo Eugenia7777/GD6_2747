@@ -167,7 +167,6 @@ Dengan demikian, `@auth` digunakan untuk mengatur tampilan tombol, sedangkan mid
 **Soal 2:** 
 Status 401 Unauthorized menunjukkan bahwa permintaan tidak memiliki autentikasi yang valid, misalnya ketika pengguna tidak menyertakan token atau menggunakan token yang tidak valid. Sementara itu, status 403 Forbidden menunjukkan bahwa pengguna sudah terautentikasi, tetapi token yang digunakan tidak memiliki hak akses (ability) yang dibutuhkan. Pada pengujian ini, token dengan ability konser:baca menghasilkan 403 karena tidak memiliki ability pesanan:baca.
 ![Hasil pengujian token konser:baca](Screenshot/unguided-modul8_soal2-403.png)
-
 ![Token pesanan:baca berhasil](Screenshot/unguided-modul8_soal2-200.png)
 
 **Soal 3:**
@@ -177,3 +176,21 @@ Token yang tidak pernah kedaluwarsa berbahaya jika bocor karena pihak lain dapat
 **Soal 4:**
 Apabila `php artisan migrate:fresh --seed` dijalankan kembali, database akan dibuat ulang dan data admin akan diisi kembali menggunakan password yang tersimpan pada `.env`. Dengan demikian, password admin yang sebelumnya diubah melalui aplikasi akan kembali ke password dari `.env`.
 ![Hasil pengujian ganti kata sandi](Screenshot/unguided-modul8_soal4.png)
+
+**Soal 5: CRUD Konser untuk Admin**
+Fitur CRUD konser untuk admin telah ditambahkan pada API dengan autentikasi Sanctum. Admin yang memiliki token dapat menambahkan, mengubah, dan menghapus data konser. Setiap data yang dikirim akan divalidasi, termasuk pemeriksaan keberadaan promotor pada database.
+Pengujian menunjukkan bahwa:
+- Penambahan konser berhasil dengan status 201 Created.
+- Penambahan konser dengan ID promotor yang tidak valid ditolak dengan status 422 Unprocessable Content.
+- Perubahan data konser berhasil dengan status 200 OK.
+- Penghapusan konser tanpa pesanan berhasil dengan status 204 No Content.
+- Penghapusan konser yang sudah memiliki pesanan ditolak dengan status 409 Conflict.
+- Permintaan POST, PUT, dan DELETE tanpa token ditolak dengan status 401 Unauthorized.
+![POST berhasil](Screenshot/unguided-modul8_soal5-post-201.png)
+![POST dengan promotor tidak valid](Screenshot/unguided-modul8_soal5-post-422.png)
+![PUT berhasil](Screenshot/unguided-modul8_soal5-put-200.png)
+![DELETE tanpa pesanan](Screenshot/unguided-modul8_soal5-delete-204.png)
+![DELETE dengan pesanan](Screenshot/unguided-modul8_soal5-delete-409.png)
+![POST tanpa token](Screenshot/unguided-modul8_soal5-post-401.png)
+![PUT tanpa token](Screenshot/unguided-modul8_soal5-put-401.png)
+![DELETE tanpa token](Screenshot/unguided-modul8_soal5-delete-401.png)
