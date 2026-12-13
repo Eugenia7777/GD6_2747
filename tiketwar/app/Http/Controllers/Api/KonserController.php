@@ -73,3 +73,4 @@ class KonserController extends Controller
         return response()->noContent();
     }
 }
+

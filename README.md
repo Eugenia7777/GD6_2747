@@ -204,6 +204,52 @@ Pengecekan status dilakukan di dalam transaksi setelah `lockForUpdate()` untuk m
 
 
 **Soal 7:**
-Agregasi database lebih efisien karena proses perhitungan seperti COUNT, SUM, dan GROUP BY dilakukan langsung oleh database. Dengan demikian, aplikasi tidak perlu mengambil seluruh data pesanan ke dalam memori PHP hanya untuk melakukan perhitungan. Cara ini mengurangi penggunaan memori, mempercepat pemrosesan data, dan lebih optimal ketika jumlah pesanan semakin banyak.
-
+Agregasi database lebih efisien karena proses perhitungan seperti COUNT, SUM, dan GROUP BY dilakukan langsung oleh database. Dengan demikian, aplikasi tidak perlu mengambil seluruh data pesanan ke dalam memori PHP hanya untuk melakukan perhitungan. Cara ini mengurangi penggunaan memori, mempercepat pemrosesan data, dan lebih optimal ketika jumlah pesanan semakin banyak
 ![200 Laporan Ringkasan Admin](Screenshot/unguided-modul8_soal7-200-laporan.png)
+## Jawaban Latihan Debugging
+
+**MODUL 9**
+### Debugging 1: Kotak pencarian tidak bisa diketik
+
+**Kesalahan:** Input memiliki atribut `value={kataKunci}`, tetapi tidak memiliki `onChange`.
+
+**Penyebab:** React menganggap input tersebut sebagai *controlled input*. Nilainya dikendalikan oleh state `kataKunci`, sehingga pengguna tidak bisa mengubah isinya jika tidak ada fungsi `onChange` untuk memperbarui state.
+
+**Perbaikan:** Tambahkan `onChange` agar state diperbarui setiap kali pengguna mengetik.
+
+```jsx
+<input
+  type="search"
+  className="cari"
+  placeholder="Cari nama konser"
+  value={kataKunci}
+  onChange={(e) => setKataKunci(e.target.value)}
+/>
+```
+
+### Debugging 2: Alamat API tidak terbaca
+Kesalahan: Nama variabel tidak menggunakan awalan VITE_.
+Penyebab: Vite hanya membaca variabel lingkungan yang diawali VITE_ untuk digunakan di kode React.
+Perbaikan: Ubah menjadi VITE_API_URL=http://127.0.0.1:8000/api, lalu mulai ulang server Vite.
+
+### Debugging 3: Permintaan tanpa henti
+Kesalahan: Tidak ada argumen kedua berupa array dependensi pada useEffect.
+Penyebab: Tanpa array dependensi, useEffect dijalankan setiap kali komponen dirender. Ketika setDaftar mengubah state, komponen dirender ulang dan efek dijalankan lagi sehingga permintaan API terus berulang.
+Perbaikan: Tambahkan array kosong [] agar efek hanya dijalankan sekali setelah komponen pertama kali ditampilkan.
+
+useEffect(() => {
+  getDaftarKonser().then((data) => setDaftar(data));
+}, []);
+
+
+### Debugging 4: Detail selalu "tidak ditemukan"
+Penyebab: Nama parameter pada route di `App.jsx` tidak sama dengan nama parameter yang dibaca menggunakan `useParams()` di `DetailKonser.jsx`. Route menggunakan `:konserId`, sedangkan komponen membaca `id`, sehingga nilai `id` menjadi `undefined` dan permintaan API tidak menggunakan ID konser yang benar.
+
+Perbaikan: Samakan nama parameter pada route dengan yang dibaca oleh `useParams()`. Ubah route menjadi `<Route path="/konser/:id" element={<DetailKonser />} />` agar sesuai dengan `const { id } = useParams()` di `DetailKonser.jsx`.
+
+
+### Debugging 5: Semua isian dianggap kosong
+Penyebabnya: Baris Content-Type: 'application/json' terhapus dari fungsi request di src/services/api.js.
+Walaupun data di tab Payload sudah benar, Laravel tidak mengenalinya sebagai JSON karena header Content-Type tidak dikirim. Akibatnya, Laravel menganggap semua isian kosong dan mengembalikan status 422.
+
+Perbaikan: menambahkan kembali Content-Type: application/json pada bagian headers di fungsi request. Dengan begitu, Laravel dapat mengenali dan membaca data JSON yang dikirim dari form.
