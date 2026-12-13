@@ -201,3 +201,9 @@ Pengecekan status dilakukan di dalam transaksi setelah `lockForUpdate()` untuk m
 ![200 Pesanan Berhasil Dibatalkan](Screenshot/unguided-modul8_soal6-200-batal.png)
 ![Stok Konser Kembali Setelah Pembatalan](Screenshot/unguided-modul8_soal6-200-stokkembali.png)
 ![409 Pesanan Batal Tidak Bisa Dibayar](Screenshot/unguided-modul8_soal6-409-batal.png)
+
+
+**Soal 7:**
+Agregasi database lebih efisien karena proses perhitungan seperti COUNT, SUM, dan GROUP BY dilakukan langsung oleh database. Dengan demikian, aplikasi tidak perlu mengambil seluruh data pesanan ke dalam memori PHP hanya untuk melakukan perhitungan. Cara ini mengurangi penggunaan memori, mempercepat pemrosesan data, dan lebih optimal ketika jumlah pesanan semakin banyak.
+
+![200 Laporan Ringkasan Admin](Screenshot/unguided-modul8_soal7-200-laporan.png)
