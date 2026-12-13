@@ -34,6 +34,27 @@ class AuthController extends Controller
         return redirect()->intended(route('pesanan.index'));
     }
 
+    public function showPasswordForm(): View
+    {
+        return view('akun.password');
+    }
+
+    public function updatePassword(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'current_password' => ['required', 'current_password'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ]);
+
+        $request->user()->update([
+            'password' => $data['password'],
+        ]);
+
+        return redirect()
+            ->route('pesanan.index')
+            ->with('status', 'Kata sandi berhasil diubah.');
+    }
+
     public function logout(Request $request): RedirectResponse
     {
         Auth::logout();

@@ -55,4 +55,46 @@ class PesananController extends Controller
     {
         return PesananResource::collection(Pesanan::latest()->get());
     }
+
+    public function bayar(Pesanan $pesanan): JsonResponse
+    {
+        $pesanan = DB::transaction(function () use ($pesanan) {
+            $terkunci = Pesanan::lockForUpdate()->findOrFail($pesanan->id);
+
+            if ($terkunci->status !== Pesanan::MENUNGGU_BAYAR) {
+                abort(409, 'Pesanan hanya bisa dibayar jika statusnya menunggu_bayar.');
+            }
+
+            $terkunci->update([
+                'status' => Pesanan::LUNAS,
+            ]);
+
+            return $terkunci;
+        });
+
+        return (new PesananResource($pesanan))->response();
+    }
+
+    public function batal(Pesanan $pesanan): JsonResponse
+    {
+        $pesanan = DB::transaction(function () use ($pesanan) {
+            $terkunci = Pesanan::lockForUpdate()->findOrFail($pesanan->id);
+
+            if ($terkunci->status !== Pesanan::MENUNGGU_BAYAR) {
+                abort(409, 'Pesanan hanya bisa dibatalkan jika statusnya menunggu_bayar.');
+            }
+
+            $konser = Konser::lockForUpdate()->findOrFail($terkunci->konser_id);
+
+            $konser->increment('sisa', $terkunci->jumlah);
+
+            $terkunci->update([
+                'status' => Pesanan::BATAL,
+            ]);
+
+            return $terkunci;
+        });
+
+        return (new PesananResource($pesanan))->response();
+    }
 }
