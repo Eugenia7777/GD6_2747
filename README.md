@@ -194,3 +194,10 @@ Pengujian menunjukkan bahwa:
 ![POST tanpa token](Screenshot/unguided-modul8_soal5-post-401.png)
 ![PUT tanpa token](Screenshot/unguided-modul8_soal5-put-401.png)
 ![DELETE tanpa token](Screenshot/unguided-modul8_soal5-delete-401.png)
+
+**Soal 6:**
+Pengecekan status dilakukan di dalam transaksi setelah `lockForUpdate()` untuk mencegah terjadinya perubahan status pesanan secara bersamaan oleh beberapa request. Dengan mengunci data pesanan, proses lain harus menunggu hingga transaksi selesai. Status kemudian diperiksa kembali berdasarkan data terbaru sehingga pembatalan atau pembayaran tidak dilakukan lebih dari satu kali. Hal ini juga mencegah stok konser bertambah secara tidak sengaja akibat pembatalan pesanan yang sama berulang kali.
+![409 Pesanan Lunas Tidak Bisa Dibatalkan](Screenshot/unguided-modul8_soal6-409-lunas.png)
+![200 Pesanan Berhasil Dibatalkan](Screenshot/unguided-modul8_soal6-200-batal.png)
+![Stok Konser Kembali Setelah Pembatalan](Screenshot/unguided-modul8_soal6-200-stokkembali.png)
+![409 Pesanan Batal Tidak Bisa Dibayar](Screenshot/unguided-modul8_soal6-409-batal.png)
